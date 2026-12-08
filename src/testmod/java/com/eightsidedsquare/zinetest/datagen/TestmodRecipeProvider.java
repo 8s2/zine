@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -23,7 +22,7 @@ public class TestmodRecipeProvider extends RecipeProvider {
     @Override
     public void buildRecipes() {
         this.trimSmithing(
-                TestmodItems.CHECKERED_ARMOR_TRIM_SMITHING_TEMPLATE.asItem(),
+                TestmodItems.CHECKERED_ARMOR_TRIM_SMITHING_TEMPLATE.id(),
                 Testmod.CHECKERED_TRIM_PATTERN,
                 ResourceKey.create(Registries.RECIPE, TestmodItems.CHECKERED_ARMOR_TRIM_SMITHING_TEMPLATE.id().identifier().withSuffix("_smithing_trim"))
         );

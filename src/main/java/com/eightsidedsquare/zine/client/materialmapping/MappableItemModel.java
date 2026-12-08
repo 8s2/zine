@@ -59,7 +59,7 @@ public final class MappableItemModel implements MappableModel {
             BakedQuad.MaterialInfo materialInfo = this.interner.materialInfo(
                     BakedQuad.MaterialInfo.of(material, material.sprite().transparency(), layerIndex, null, 0)
             );
-            ItemModelGenerator.bakeExtrudedSprite(builder, this.interner, this.modelState, materialInfo);
+            ItemModelGenerator.bakeExtrudedSprite(builder, this.interner, this.modelState, materialInfo, layerIndex);
         }
     }
 

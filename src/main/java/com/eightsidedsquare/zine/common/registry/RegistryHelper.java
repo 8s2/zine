@@ -16,15 +16,11 @@ import com.eightsidedsquare.zine.common.util.codec.RegistryCodecGroup;
 import com.eightsidedsquare.zine.common.util.codec.SyncedCodec;
 import com.eightsidedsquare.zine.core.ZineBuiltinRegistries;
 import com.google.common.collect.ImmutableSet;
-import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
@@ -33,13 +29,17 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
+import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.advancements.predicates.entity.EntitySubPredicate;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -75,6 +75,7 @@ import net.minecraft.stats.StatType;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Util;
 import net.minecraft.util.debug.DebugSubscription;
 import net.minecraft.util.valueproviders.FloatProvider;
@@ -120,7 +121,6 @@ import net.minecraft.world.item.trading.TradeSet;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SkullBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -338,7 +338,7 @@ public interface RegistryHelper {
      * @return the item holder containing the registered item and its id
      */
     default ItemHolder spawnEggItem(String name, EntityType<?> type) {
-        return this.item(name, SpawnEggItem::new, new Item.Properties().spawnEgg(type));
+        return this.item(name, SpawnEggItem::new, new Item.Properties().spawns(type).dispensed(DispenseBehaviorIds.SPAWN_EGG));
     }
 
     /**
@@ -549,26 +549,6 @@ public interface RegistryHelper {
     }
 
     /**
-     * Creates a {@link SoundType} with its break, step, place, hit, and fall sounds automatically registered.
-     * These individual sounds can be accessed with {@link SoundType#getBreakSound()}, {@link SoundType#getStepSound()}, etc.
-     * @param name the base name of the sound events of the block sound group
-     * @param volume the volume of the block sound group's sounds
-     * @param pitch the pitch of the block sound group's sounds
-     * @return the block sound group, containing all registered sound events
-     */
-    default SoundType blockSoundGroup(String name, float volume, float pitch) {
-        return new SoundType(
-                volume,
-                pitch,
-                this.sound("block." + name + ".break"),
-                this.sound("block." + name + ".step"),
-                this.sound("block." + name + ".place"),
-                this.sound("block." + name + ".hit"),
-                this.sound("block." + name + ".fall")
-        );
-    }
-
-    /**
      * Registers a data component type, which is used by items and block entities.
      * @param name the name of the component type
      * @param componentType the component type to register
@@ -635,7 +615,7 @@ public interface RegistryHelper {
      * @return the registered game rule
      */
     default GameRule<Boolean> gameRule(String name, GameRuleCategory category, boolean defaultValue) {
-        return this.gameRule(name, new GameRule<>(category, GameRuleType.BOOL, BoolArgumentType.bool(), GameRuleTypeVisitor::visitBoolean, Codec.BOOL, bool -> bool ? 1 : 0, defaultValue, FeatureFlagSet.of()));
+        return this.gameRule(name, new GameRule<>(category, GameRuleType.BOOL, BooleanArgument.INSTANCE, GameRuleTypeVisitor::visitBoolean, Codec.BOOL, b -> b ? 1 : 0, defaultValue, FeatureFlagSet.of()));
     }
 
     /**
@@ -643,11 +623,11 @@ public interface RegistryHelper {
      * @param name the name of the game rule
      * @param category the category of the game rule
      * @param defaultValue the default value of the game rule
-     * @param minValue the min value of the game rule
+     * @param bounds the bounds of the game rule value
      * @return the registered game rule
      */
-    default GameRule<Integer> gameRule(String name, GameRuleCategory category, int defaultValue, int minValue) {
-        return this.gameRule(name, category, defaultValue, minValue, Integer.MAX_VALUE, FeatureFlagSet.of());
+    default GameRule<Integer> gameRule(String name, GameRuleCategory category, int defaultValue, MinMaxBounds.Bounds<Integer> bounds) {
+        return this.gameRule(name, category, defaultValue, bounds, FeatureFlagSet.of());
     }
 
     /**
@@ -655,26 +635,12 @@ public interface RegistryHelper {
      * @param name the name of the game rule
      * @param category the category of the game rule
      * @param defaultValue the default value of the game rule
-     * @param minValue the min value of the game rule
-     * @param maxValue the max value of the game rule
-     * @return the registered game rule
-     */
-    default GameRule<Integer> gameRule(String name, GameRuleCategory category, int defaultValue, int minValue, int maxValue) {
-        return this.gameRule(name, category, defaultValue, minValue, maxValue, FeatureFlagSet.of());
-    }
-
-    /**
-     * Registers an integer game rule
-     * @param name the name of the game rule
-     * @param category the category of the game rule
-     * @param defaultValue the default value of the game rule
-     * @param minValue the min value of the game rule
-     * @param maxValue the max value of the game rule
+     * @param bounds the bounds of the game rule value
      * @param featureSet the feature set of the game rule
      * @return the registered game rule
      */
-    default GameRule<Integer> gameRule(String name, GameRuleCategory category, int defaultValue, int minValue, int maxValue, FeatureFlagSet featureSet) {
-        return this.gameRule(name, new GameRule<>(category, GameRuleType.INT, IntegerArgumentType.integer(minValue, maxValue), GameRuleTypeVisitor::visitInteger, Codec.intRange(minValue, maxValue), i -> i, defaultValue, featureSet));
+    default GameRule<Integer> gameRule(String name, GameRuleCategory category, int defaultValue, MinMaxBounds.Bounds<Integer> bounds, FeatureFlagSet featureSet) {
+        return this.gameRule(name, new GameRule<>(category, GameRuleType.INT, new IntegerArgument(bounds), GameRuleTypeVisitor::visitInteger, ExtraCodecs.inRange(Codec.INT, bounds.asRange()),i -> i, defaultValue, featureSet));
     }
 
     /**
@@ -976,22 +942,12 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the rule test type
-     * @param type the rule test type to register
+     * @param codec the codec of the rule test
      * @return the registered rule test type
      * @param <T> the type of rule test
      */
-    default <T extends RuleTest> RuleTestType<T> ruleTest(String name, RuleTestType<T> type) {
-        return this.register(BuiltInRegistries.RULE_TEST, name, type);
-    }
-
-    /**
-     * @param name the name of the rule test type
-     * @param codec the codec of the rule test
-     * @return the registered rule test type
-     * @param <T> the type of the rule test
-     */
-    default <T extends RuleTest> RuleTestType<T> ruleTest(String name, MapCodec<T> codec) {
-        return this.ruleTest(name, () -> codec);
+    default <T extends RuleTest> MapCodec<T> ruleTest(String name, MapCodec<T> codec) {
+        return this.register(BuiltInRegistries.RULE_TEST_TYPE, name, codec);
     }
 
     /**
@@ -1096,17 +1052,14 @@ public interface RegistryHelper {
     }
 
     /**
-     * @param name the name of the argument serializer
-     * @param clazz the class of the argument type
-     * @param serializer the argument serializer to register
+     * @param name the name of the argument type
+     * @param codec the codec of the argument
+     * @param streamCodec the stream codec of the argument
      * @return the registered argument serializer
-     * @param <A> the type of argument type
-     * @param <T> the type of argument type properties
-     * @param <S> the type of the argument serializer
+     * @param <T> the type of argument
      */
-    default <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>, S extends ArgumentTypeInfo<A, T>> S argumentSerializer(String name, Class<? extends A> clazz, S serializer) {
-        ArgumentTypeRegistry.registerArgumentType(this.id(name), clazz, serializer);
-        return serializer;
+    default <T extends SerializableArgument<?>> SerializableArgument.Type<T> argument(String name, MapCodec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec) {
+        return this.register(BuiltInRegistries.COMMAND_ARGUMENT_TYPE, name, new SerializableArgument.Type<>(codec, streamCodec));
     }
 
     /**
@@ -2234,22 +2187,13 @@ public interface RegistryHelper {
     }
 
     /**
-     * @param name the name of the block set type
-     * @param builder the builder for the block set type
-     * @return the registered block set type
-     */
-    default BlockSetType blockSetType(String name, BlockSetTypeBuilder builder) {
-        return builder.register(this.id(name));
-    }
-
-    /**
      * @param name the name of the wood type
      * @param builder the builder for the wood type
      * @param blockSetType the block set type for the wood type
      * @return the registered wood type
      */
     default WoodType woodType(String name, WoodTypeBuilder builder, BlockSetType blockSetType) {
-        return builder.register(this.id(name), blockSetType);
+        return builder.build(this.id(name), blockSetType);
     }
 
     /**

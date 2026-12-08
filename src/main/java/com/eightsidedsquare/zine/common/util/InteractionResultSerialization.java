@@ -61,7 +61,7 @@ public final class InteractionResultSerialization {
         idMapper.add(InteractionResult.FAIL);
         idMapper.add(InteractionResult.PASS);
         idMapper.add(InteractionResult.TRY_WITH_EMPTY_HAND);
-        return ByteBufCodecs.idMapper(idMapper);
+        return ByteBufCodecs.idMapper(idMapper::byIdOrThrow, idMapper::getId);
     }
 
     private static StreamCodec<RegistryFriendlyByteBuf, InteractionResult> createStreamCodec() {

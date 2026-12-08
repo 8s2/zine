@@ -18,7 +18,6 @@ public final class ClipContextSerialization {
         idMapper.put("collider", ClipContext.Block.COLLIDER);
         idMapper.put("outline", ClipContext.Block.OUTLINE);
         idMapper.put("visual", ClipContext.Block.VISUAL);
-        idMapper.put("fall_damage_resetting", ClipContext.Block.FALLDAMAGE_RESETTING);
         return idMapper.codec(Codec.STRING);
     }
 

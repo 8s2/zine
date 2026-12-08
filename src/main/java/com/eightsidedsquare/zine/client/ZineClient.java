@@ -2,7 +2,6 @@ package com.eightsidedsquare.zine.client;
 
 import com.eightsidedsquare.zine.client.atlas.AtlasEvents;
 import com.eightsidedsquare.zine.client.atlas.ConnectedTexturesSpriteSource;
-import com.eightsidedsquare.zine.client.atlas.RemapSpriteSource;
 import com.eightsidedsquare.zine.client.atlas.gradient.Gradient;
 import com.eightsidedsquare.zine.client.block.ConnectedBlockStateModel;
 import com.eightsidedsquare.zine.client.block.TessellatingBlockStateModel;
@@ -33,7 +32,6 @@ public class ZineClient implements ClientModInitializer {
 
         this.registerEvents();
 
-        REGISTRY.spriteSource("remap", RemapSpriteSource.CODEC);
         REGISTRY.spriteSource("connected_textures", ConnectedTexturesSpriteSource.CODEC);
 
         REGISTRY.blockStateModel("connected", ConnectedBlockStateModel.Unbaked.CODEC);

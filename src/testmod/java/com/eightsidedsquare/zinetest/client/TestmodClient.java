@@ -2,7 +2,6 @@ package com.eightsidedsquare.zinetest.client;
 
 import com.eightsidedsquare.zine.client.atlas.AtlasEvents;
 import com.eightsidedsquare.zine.client.atlas.ConnectedTexturesSpriteSource;
-import com.eightsidedsquare.zine.client.atlas.RemapSpriteSource;
 import com.eightsidedsquare.zine.client.item.ItemModelEvents;
 import com.eightsidedsquare.zine.client.language.LanguageEvents;
 import com.eightsidedsquare.zine.client.model.ModelEvents;
@@ -31,9 +30,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 
-import java.util.List;
-import java.util.Map;
-
 public class TestmodClient implements ClientModInitializer {
     public static final ClientRegistryHelper REGISTRY = ClientRegistryHelper.create(Testmod.MOD_ID);
     public static final Identifier NEST_MODEL = Testmod.id("nest");
@@ -43,31 +39,6 @@ public class TestmodClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         AtlasEvents.modifySourcesEvent(Identifier.withDefaultNamespace("blocks")).register(sources -> {
-            sources.add(new RemapSpriteSource(
-                    List.of(
-                            RemapSpriteSource.textureSet(
-                                    "polished_granite",
-                                    Map.of(
-                                            0, RemapSpriteSource.texture(
-                                                    Identifier.parse("block/debug"),
-                                                    Testmod.id("block/offset"),
-                                                    -16,
-                                                    16
-                                            ),
-                                            255, RemapSpriteSource.texture(Identifier.parse("block/tuff"))
-                                    )
-                            )
-
-                    ),
-                    List.of(
-                            RemapSpriteSource.mapping(Testmod.id("block/bricks_uv"), null, "_bricks"),
-                            RemapSpriteSource.mapping(Testmod.id("block/stone_bricks_uv"), null, "_stone_bricks"),
-                            RemapSpriteSource.mapping(Testmod.id("block/mud_bricks_uv"), null, "_mud_bricks"),
-                            RemapSpriteSource.mapping(Testmod.id("block/tiles_uv"), null, "_tiles"),
-                            RemapSpriteSource.mapping(Testmod.id("block/cut_uv"), "cut_", null),
-                            RemapSpriteSource.mapping(Testmod.id("block/full_uv"), null, "_block")
-                    )
-            ));
             sources.add(new ConnectedTexturesSpriteSource(Testmod.id("block/wood")));
 //            sources.add(new SingleFile(Identifier.withDefaultNamespace("item/egg")));
 //            sources.add(new SingleFile(Identifier.withDefaultNamespace("item/brown_egg")));
@@ -119,11 +90,11 @@ public class TestmodClient implements ClientModInitializer {
         REGISTRY.blockStateModel("nest", NestBlockStateModel.Unbaked.CODEC);
 
         if(SHOW_TEST_HUD) {
-            HudElementRegistry.attachElementAfter(VanillaHudElements.TITLE_AND_SUBTITLE, Testmod.id("test"), (ctx, tickCounter) -> {
+            HudElementRegistry.attachElementAfter(VanillaHudElements.TITLE_AND_SUBTITLE, Testmod.id("test"), graphics -> {
                 Font font = Minecraft.getInstance().font;
                 MutableComponent text = Component.literal("ABC 123").withStyle(ChatFormatting.ITALIC, ChatFormatting.BOLD);
-                ctx.text(font, text, 10, 10, -1, false);
-                ctx.text(font, text, 10, 20, -1, false);
+                graphics.text(font, text, 10, 10, -1, false);
+                graphics.text(font, text, 10, 20, -1, false);
             });
         }
     }

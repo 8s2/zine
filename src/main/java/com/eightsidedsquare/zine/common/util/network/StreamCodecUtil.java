@@ -3,11 +3,13 @@ package com.eightsidedsquare.zine.common.util.network;
 import com.google.common.collect.ImmutableList;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
+import io.netty.handler.codec.DecoderException;
 import net.minecraft.advancements.predicates.DataComponentMatchers;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.core.IdMapper;
 import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.Registries;
@@ -233,7 +235,12 @@ public final class StreamCodecUtil {
     public static final StreamCodec<ByteBuf, ByteBuf> BYTE_BUF = ByteBufCodecs.BYTE_ARRAY.map(Unpooled::wrappedBuffer, ByteBuf::array);
     public static final StreamCodec<RegistryFriendlyByteBuf, RegistryFriendlyByteBuf> REGISTRY_FRIENDLY_BYTE_BUF = StreamCodec.of(
             (output, value) -> ByteBufCodecs.BYTE_ARRAY.encode(output, value.array()),
-            input -> new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(ByteBufCodecs.BYTE_ARRAY.decode(input)), input.registryAccess())
+            input -> {
+                if (input.registries() instanceof RegistryAccess registries) {
+                    return new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(ByteBufCodecs.BYTE_ARRAY.decode(input)), registries);
+                }
+                throw new DecoderException("Buf does not have full registry access");
+            }
     );
 
     public static <B, V> StreamCodec<B, MutableObject<V>> mutable(StreamCodec<B, V> streamCodec) {
