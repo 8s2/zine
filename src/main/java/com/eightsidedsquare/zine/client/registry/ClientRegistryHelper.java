@@ -1,26 +1,34 @@
 package com.eightsidedsquare.zine.client.registry;
 
 import com.eightsidedsquare.zine.client.atlas.gradient.Gradient;
+import com.eightsidedsquare.zine.common.registry.holder.BlockEntityTypeHolder;
+import com.eightsidedsquare.zine.common.registry.holder.EntityTypeHolder;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey;
 import net.fabricmc.fabric.api.client.model.loading.v1.UnbakedModelDeserializer;
 import net.minecraft.client.color.item.ItemTintSource;
-import net.minecraft.client.color.item.ItemTintSources;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
-import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
-import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.client.renderer.texture.atlas.SpriteSource;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import java.util.function.BiConsumer;
 
@@ -185,5 +193,32 @@ public interface ClientRegistryHelper {
      */
     default <T extends UnbakedModelDeserializer> T modelDeserializer(String name, T deserializer) {
         return this.register(name, deserializer, UnbakedModelDeserializer::register);
+    }
+
+    /**
+     * @param type the block entity type holder
+     * @param renderer the block entity renderer provider
+     * @param <T> the type of block entity
+     */
+    default <T extends BlockEntity> void blockEntityRenderer(BlockEntityTypeHolder<T> type, BlockEntityRendererProvider<T, ?> renderer) {
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, type.type(), renderer);
+    }
+
+    /**
+     * @param type the entity type holder
+     * @param renderer the entity renderer provider
+     * @param <T> the type of entity
+     */
+    default <T extends Entity> void entityRenderer(EntityTypeHolder<T> type, EntityRendererProvider<T> renderer) {
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type.type(), renderer);
+    }
+
+    /**
+     * @param type the menu type
+     * @param factory the menu screen constructor
+     * @param <M> the type of menu
+     */
+    default <M extends AbstractContainerMenu> void menuScreen(MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, ?> factory) {
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, type, factory);
     }
 }

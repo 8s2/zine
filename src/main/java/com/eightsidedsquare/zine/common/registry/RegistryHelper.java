@@ -39,6 +39,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -2049,6 +2050,16 @@ public interface RegistryHelper {
      */
     default <T extends SlotSource> MapCodec<T> slotSource(String name, MapCodec<T> codec) {
         return this.register(BuiltInRegistries.SLOT_SOURCE_TYPE, name, codec);
+    }
+
+    /**
+     * @param name the name of the dispense behavior
+     * @param codec the codec of the dispense behavior
+     * @return the registered dispense behavior codec
+     * @param <T> the type of dispense behavior
+     */
+    default <T extends DispenseBehavior> MapCodec<T> dispenseBehavior(String name, MapCodec<T> codec) {
+        return this.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, name, codec);
     }
 
     /**
