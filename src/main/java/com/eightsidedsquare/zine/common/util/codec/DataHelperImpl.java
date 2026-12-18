@@ -191,7 +191,7 @@ public class DataHelperImpl<T> implements DataHelper<T> {
 
         AbstractField(@Nullable Codec<F> codec, @Nullable StreamCodec<? super RegistryFriendlyByteBuf, F> streamCodec, String key, Function<T, F> getter) {
             if(codec == null && streamCodec == null) {
-                throw new IllegalArgumentException("Both codec and stream codec cannot be null for field " + key);
+                throw new IllegalArgumentException("Both holder and stream holder cannot be null for field " + key);
             }
             this.codec = codec;
             this.streamCodec = streamCodec;

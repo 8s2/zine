@@ -1,15 +1,14 @@
 package com.eightsidedsquare.zine.common.util.network;
 
 import com.google.common.collect.ImmutableList;
+import com.mojang.datafixers.util.Either;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.DecoderException;
 import net.minecraft.advancements.predicates.DataComponentMatchers;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.MinMaxBounds;
-import net.minecraft.core.IdMapper;
-import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.Registries;
@@ -354,6 +353,39 @@ public final class StreamCodecUtil {
                 }
             }
         };
+    }
+
+    public static <T> StreamCodec<RegistryFriendlyByteBuf, Holder<T>> holder(
+            ResourceKey<? extends Registry<T>> registry,
+            StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec
+    ) {
+        return ByteBufCodecs.either(
+                ByteBufCodecs.holderRegistry(registry),
+                streamCodec
+        ).map(
+                either -> either.map(Function.identity(), Holder::direct),
+                holder -> holder instanceof Holder.Direct<T> direct ? Either.right(direct.value()) : Either.left(holder)
+        );
+    }
+
+    public static <T> StreamCodec<RegistryFriendlyByteBuf, HolderSet<T>> holderSet(
+            ResourceKey<? extends Registry<T>> registry,
+            StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec
+    ) {
+        return ByteBufCodecs.either(
+                ByteBufCodecs.holderSet(registry),
+                holder(registry, streamCodec).apply(ByteBufCodecs.list())
+        ).map(
+                either -> either.map(Function.identity(), HolderSet::direct),
+                holderSet -> {
+                    if (holderSet instanceof HolderSet.Direct<T> direct) {
+                        if (direct.stream().anyMatch(holder -> holder instanceof Holder.Direct<T>)) {
+                            return Either.right(direct.stream().toList());
+                        }
+                    }
+                    return Either.left(holderSet);
+                }
+        );
     }
 
     private static Vector3Lc createVector3L(long x, long y, long z) {

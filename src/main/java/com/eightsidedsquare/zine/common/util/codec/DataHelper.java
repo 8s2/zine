@@ -83,12 +83,12 @@ import java.util.function.Function;
  *         .build();
  * }</pre>
  * <p>The building process follows a pattern wherein first a field type is declared
- * (with a codec, stream codec, and key for data encoding),
+ * (with a holder, stream holder, and key for data encoding),
  * followed by an {@code apply} method call which provides a getter method reference
  * (fields that aren't collections or maps must also provide a default value and setter method reference).
  * <p>See the methods of {@link Builder} for all the supported field types.
- * <p>The codec parameter can be {@code null} to prevent data reading and writing,
- * and the stream codec parameter can be {@code null} to prevent buf reading and writing.
+ * <p>The holder parameter can be {@code null} to prevent data reading and writing,
+ * and the stream holder parameter can be {@code null} to prevent buf reading and writing.
  * Both cannot be null, however. There are overloaded builder methods for adding fields without codecs or stream codecs.
  * <p>For this example, the DataHelper is a static constant
  * as the field types for <strong>MyObject</strong> are consistent.
@@ -156,8 +156,8 @@ public interface DataHelper<T> {
     interface Builder<T> {
         /**
          * Adds a field to the data helper builder.
-         * @param codec the codec of the field
-         * @param streamCodec the stream codec of the field
+         * @param codec the holder of the field
+         * @param streamCodec the stream holder of the field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <F> type of the field
          * @apiNote {@link FieldBuilder#apply(Object, Function, BiConsumer)} must be called afterward to continue building the data helper
@@ -168,7 +168,7 @@ public interface DataHelper<T> {
 
         /**
          * Adds a non-syncing field to the data helper builder.
-         * @param codec the codec of the field
+         * @param codec the holder of the field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <F> type of the field
          * @apiNote {@link FieldBuilder#apply(Object, Function, BiConsumer)} must be called afterward to continue building the data helper
@@ -179,7 +179,7 @@ public interface DataHelper<T> {
 
         /**
          * Adds a non-serializing field to the data helper builder.
-         * @param streamCodec the stream codec of the field
+         * @param streamCodec the stream holder of the field
          * @param <F> type of the field
          * @apiNote {@link FieldBuilder#apply(Object, Function, BiConsumer)} must be called afterward to continue building the data helper
          */
@@ -190,8 +190,8 @@ public interface DataHelper<T> {
         /**
          * <p>Adds a nullable field to the data helper builder.
          * <p>Internally, values are wrapped in an {@link java.util.Optional} in order to handle null values properly.
-         * @param codec the codec of the field
-         * @param streamCodec the stream codec of the field
+         * @param codec the holder of the field
+         * @param streamCodec the stream holder of the field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <F> type of the field
          * @apiNote {@link FieldBuilder#apply(Object, Function, BiConsumer)} must be called afterward to continue building the data helper
@@ -201,7 +201,7 @@ public interface DataHelper<T> {
         /**
          * Adds a non-syncing nullable field to the data helper builder.
          * <p>Internally, values are wrapped in an {@link java.util.Optional} in order to handle null values properly.
-         * @param codec the codec of the field
+         * @param codec the holder of the field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <F> type of the field
          * @apiNote {@link FieldBuilder#apply(Object, Function, BiConsumer)} must be called afterward to continue building the data helper
@@ -213,7 +213,7 @@ public interface DataHelper<T> {
         /**
          * Adds a non-serializing nullable field to the data helper builder.
          * <p>Internally, values are wrapped in an {@link java.util.Optional} in order to handle null values properly.
-         * @param streamCodec the stream codec of the field
+         * @param streamCodec the stream holder of the field
          * @param <F> type of the field
          * @apiNote {@link FieldBuilder#apply(Object, Function, BiConsumer)} must be called afterward to continue building the data helper
          */
@@ -223,8 +223,8 @@ public interface DataHelper<T> {
 
         /**
          * Adds a list field to the data helper builder
-         * @param codec the codec of the list field
-         * @param streamCodec the stream codec of the list field
+         * @param codec the holder of the list field
+         * @param streamCodec the stream holder of the list field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <F> type of the list field element
          * @param <L> type of the list field
@@ -236,7 +236,7 @@ public interface DataHelper<T> {
 
         /**
          * Adds a non-syncing list field to the data helper builder
-         * @param codec the codec of the list field
+         * @param codec the holder of the list field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <F> type of the list field element
          * @param <L> type of the list field
@@ -248,7 +248,7 @@ public interface DataHelper<T> {
 
         /**
          * Adds a non-serializing list field to the data helper builder
-         * @param streamCodec the stream codec of the list field
+         * @param streamCodec the stream holder of the list field
          * @param <F> type of the list field element
          * @param <L> type of the list field
          * @apiNote {@link ListFieldBuilder#apply(Function)} must be called afterward to continue building the data helper
@@ -259,9 +259,9 @@ public interface DataHelper<T> {
 
         /**
          * <p>Adds a list field to the data helper builder.
-         * <p>The codec and stream codec are converted to list types.
-         * @param codec the codec of an element of the list field
-         * @param streamCodec the stream codec of an element of the list field
+         * <p>The holder and stream holder are converted to list types.
+         * @param codec the holder of an element of the list field
+         * @param streamCodec the stream holder of an element of the list field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <F> type of the list field element
          * @apiNote {@link ListFieldBuilder#apply(Function)} must be called afterward to continue building the data helper
@@ -272,8 +272,8 @@ public interface DataHelper<T> {
 
         /**
          * <p>Adds a non-syncing list field to the data helper builder.
-         * <p>The codec is converted to a list type.
-         * @param codec the codec of an element of the list field
+         * <p>The holder is converted to a list type.
+         * @param codec the holder of an element of the list field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <F> type of the list field element
          * @apiNote {@link ListFieldBuilder#apply(Function)} must be called afterward to continue building the data helper
@@ -284,8 +284,8 @@ public interface DataHelper<T> {
 
         /**
          * <p>Adds a non-serializing list field to the data helper builder.
-         * <p>The stream codec is converted to a list type.
-         * @param streamCodec the stream codec of an element of the list field
+         * <p>The stream holder is converted to a list type.
+         * @param streamCodec the stream holder of an element of the list field
          * @param <F> type of the list field element
          * @apiNote {@link ListFieldBuilder#apply(Function)} must be called afterward to continue building the data helper
          */
@@ -295,8 +295,8 @@ public interface DataHelper<T> {
 
         /**
          * Adds a map field to the data helper builder
-         * @param codec the codec of the map field
-         * @param streamCodec the stream codec of the map field
+         * @param codec the holder of the map field
+         * @param streamCodec the stream holder of the map field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <K> type of the map field key
          * @param <V> type of the map field value
@@ -309,7 +309,7 @@ public interface DataHelper<T> {
 
         /**
          * Adds a non-syncing map field to the data helper builder
-         * @param codec the codec of the map field
+         * @param codec the holder of the map field
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <K> type of the map field key
          * @param <V> type of the map field value
@@ -322,7 +322,7 @@ public interface DataHelper<T> {
 
         /**
          * Adds a non-serializing map field to the data helper builder
-         * @param streamCodec the stream codec of the map field
+         * @param streamCodec the stream holder of the map field
          * @param <K> type of the map field key
          * @param <V> type of the map field value
          * @param <M> type of the map field
@@ -334,11 +334,11 @@ public interface DataHelper<T> {
 
         /**
          * <p>Adds a map field to the data helper builder.
-         * <p>The codecs and stream codecs are used to create a codec and stream codec for the map field.
-         * @param keyCodec the codec of the map field key
-         * @param elementCodec the codec of the map field element
-         * @param keyStreamCodec the stream codec of the map field key
-         * @param elementStreamCodec the stream codec of the map field element
+         * <p>The codecs and stream codecs are used to create a holder and stream holder for the map field.
+         * @param keyCodec the holder of the map field key
+         * @param elementCodec the holder of the map field element
+         * @param keyStreamCodec the stream holder of the map field key
+         * @param elementStreamCodec the stream holder of the map field element
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <K> type of the map field key
          * @param <V> type of the map field value
@@ -352,9 +352,9 @@ public interface DataHelper<T> {
 
         /**
          * <p>Adds a non-syncing map field to the data helper builder.
-         * <p>The codecs are used to create a codec for the map field.
-         * @param keyCodec the codec of the map field key
-         * @param elementCodec the codec of the map field element
+         * <p>The codecs are used to create a holder for the map field.
+         * @param keyCodec the holder of the map field key
+         * @param elementCodec the holder of the map field element
          * @param key mapping used when encoding to {@link ValueOutput} and decoding from {@link ValueInput}
          * @param <K> type of the map field key
          * @param <V> type of the map field value
@@ -368,9 +368,9 @@ public interface DataHelper<T> {
 
         /**
          * <p>Adds a non-serializing map field to the data helper builder.
-         * <p>The stream codecs are used to create a stream codec for the map field.
-         * @param keyStreamCodec the stream codec of the map field key
-         * @param elementStreamCodec the stream codec of the map field element
+         * <p>The stream codecs are used to create a stream holder for the map field.
+         * @param keyStreamCodec the stream holder of the map field key
+         * @param elementStreamCodec the stream holder of the map field element
          * @param <K> type of the map field key
          * @param <V> type of the map field value
          * @apiNote {@link MapFieldBuilder#apply(Function)} must be called afterward to continue building the data helper

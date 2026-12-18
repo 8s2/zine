@@ -2,8 +2,8 @@ package com.eightsidedsquare.zine.common.item.tooltip;
 
 import com.eightsidedsquare.zine.common.util.codec.SyncedCodec;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.util.ExtraCodecs;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -13,10 +13,10 @@ import java.util.List;
 import java.util.Objects;
 
 public record CompositeTooltip(List<TooltipComponent> tooltips) implements TooltipComponent {
-    public record Image(List<TooltipImage> contents) implements TooltipImage {
+    public record Image(HolderSet<TooltipImage> contents) implements TooltipImage {
         public static final SyncedCodec<Image> TYPE = SyncedCodec.create(
-                ExtraCodecs.nonEmptyList(TooltipImage.CODEC.listOf()).fieldOf("contents"),
-                TooltipImage.STREAM_CODEC.apply(ByteBufCodecs.list()),
+                TooltipImage.CODECS.holderSet().fieldOf("contents"),
+                TooltipImage.CODECS.holderSetStream(),
                 Image::contents,
                 Image::new
         );
@@ -24,7 +24,7 @@ public record CompositeTooltip(List<TooltipComponent> tooltips) implements Toolt
         @Override
         public @Nullable TooltipComponent getTooltip(ItemStack itemStack, TooltipDisplay display) {
             List<TooltipComponent> tooltips = this.contents.stream()
-                    .map(image -> image.getTooltip(itemStack, display))
+                    .map(image -> image.value().getTooltip(itemStack, display))
                     .filter(Objects::nonNull)
                     .toList();
             return tooltips.isEmpty() ? null : new CompositeTooltip(tooltips);
@@ -32,8 +32,8 @@ public record CompositeTooltip(List<TooltipComponent> tooltips) implements Toolt
 
         @Override
         public boolean canShow(TooltipDisplay display) {
-            for (TooltipImage image : this.contents) {
-                if (image.canShow(display)) {
+            for (Holder<TooltipImage> image : this.contents) {
+                if (image.value().canShow(display)) {
                     return true;
                 }
             }
@@ -50,11 +50,15 @@ public record CompositeTooltip(List<TooltipComponent> tooltips) implements Toolt
         }
 
         public static class Builder implements TooltipImage.Builder {
-            private final ImmutableList.Builder<TooltipImage> contents = ImmutableList.builder();
+            private final ImmutableList.Builder<Holder<TooltipImage>> contents = ImmutableList.builder();
 
-            public Builder add(TooltipImage image) {
+            public Builder add(Holder<TooltipImage> image) {
                 this.contents.add(image);
                 return this;
+            }
+
+            public Builder add(TooltipImage image) {
+                return this.add(Holder.direct(image));
             }
 
             public Builder add(TooltipImage.Builder builder) {
@@ -63,7 +67,7 @@ public record CompositeTooltip(List<TooltipComponent> tooltips) implements Toolt
 
             @Override
             public Image build() {
-                return new Image(this.contents.build());
+                return new Image(HolderSet.direct(this.contents.build()));
             }
         }
     }

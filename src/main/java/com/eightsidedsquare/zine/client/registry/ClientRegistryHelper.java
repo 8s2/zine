@@ -71,8 +71,8 @@ public interface ClientRegistryHelper {
 
     /**
      * @param name the name of the sprite source
-     * @param codec the codec of the sprite source
-     * @return the registered sprite source codec
+     * @param codec the holder of the sprite source
+     * @return the registered sprite source holder
      */
     default <T extends SpriteSource> MapCodec<T> spriteSource(String name, MapCodec<T> codec) {
         return this.register(BuiltInClientRegistries.SPRITE_SOURCE_TYPE, name, codec);
@@ -80,8 +80,8 @@ public interface ClientRegistryHelper {
 
     /**
      * @param name the name of the block state model
-     * @param codec the codec of the block state model
-     * @return the registered block state model codec
+     * @param codec the holder of the block state model
+     * @return the registered block state model holder
      */
     default <T extends CustomUnbakedBlockStateModel> MapCodec<T> blockStateModel(String name, MapCodec<T> codec) {
         return this.register(name, codec, CustomUnbakedBlockStateModel::register);
@@ -89,8 +89,8 @@ public interface ClientRegistryHelper {
 
     /**
      * @param name the name of the conditional property
-     * @param codec the codec of the conditional property
-     * @return the registered conditional property codec
+     * @param codec the holder of the conditional property
+     * @return the registered conditional property holder
      */
     default <T extends ConditionalItemModelProperty> MapCodec<T> conditionalProperty(String name, MapCodec<T> codec) {
         return this.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, name, codec);
@@ -117,8 +117,8 @@ public interface ClientRegistryHelper {
 
     /**
      * @param name the name of the gradient
-     * @param codec the codec of the gradient
-     * @return the registered gradient codec
+     * @param codec the holder of the gradient
+     * @return the registered gradient holder
      */
     default <T extends Gradient> MapCodec<T> gradient(String name, MapCodec<T> codec) {
         return this.register(name, codec, Gradient.ID_MAPPER::put);
@@ -126,8 +126,8 @@ public interface ClientRegistryHelper {
 
     /**
      * @param name the name of the item model
-     * @param codec the codec of the item model
-     * @return the registered item model codec
+     * @param codec the holder of the item model
+     * @return the registered item model holder
      */
     default <T extends ItemModel.Unbaked> MapCodec<T> itemModel(String name, MapCodec<T> codec) {
         return this.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, name, codec);
@@ -152,8 +152,8 @@ public interface ClientRegistryHelper {
 
     /**
      * @param name the name of the range select property
-     * @param codec the codec of the range select property
-     * @return the registered range select property codec
+     * @param codec the holder of the range select property
+     * @return the registered range select property holder
      */
     default <T extends RangeSelectItemModelProperty> MapCodec<T> rangeSelectProperty(String name, MapCodec<T> codec) {
         return this.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, name, codec);
@@ -170,8 +170,8 @@ public interface ClientRegistryHelper {
 
     /**
      * @param name the name of the unbaked special model renderer
-     * @param codec the codec of the unbaked special model renderer
-     * @return the registered unbaked special model renderer codec
+     * @param codec the holder of the unbaked special model renderer
+     * @return the registered unbaked special model renderer holder
      */
     default <T extends SpecialModelRenderer.Unbaked<?>> MapCodec<T> specialModel(String name, MapCodec<T> codec) {
         return this.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, name, codec);
@@ -179,8 +179,8 @@ public interface ClientRegistryHelper {
 
     /**
      * @param name the name of the tint source
-     * @param codec the codec of the tint source
-     * @return the registered tint source codec
+     * @param codec the holder of the tint source
+     * @return the registered tint source holder
      */
     default <T extends ItemTintSource> MapCodec<T> tintSource(String name, MapCodec<T> codec) {
         return this.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, name, codec);

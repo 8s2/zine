@@ -14,6 +14,7 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -40,11 +41,11 @@ public abstract class ItemMixin implements ZineItem {
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
     @ModifyReturnValue(method = "getTooltipImage", at = @At("TAIL"))
     private Optional<TooltipComponent> zine$getTooltipImage(Optional<TooltipComponent> original, ItemStack itemStack) {
-        TooltipImage tooltipImage = itemStack.get(ZineDataComponents.TOOLTIP_IMAGE);
+        Holder<TooltipImage> tooltipImage = itemStack.get(ZineDataComponents.TOOLTIP_IMAGE);
         if (tooltipImage != null) {
             TooltipDisplay display = itemStack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
-            if (display.shows(ZineDataComponents.TOOLTIP_IMAGE) && tooltipImage.canShow(display)) {
-                TooltipComponent tooltip = tooltipImage.getTooltip(itemStack, display);
+            if (display.shows(ZineDataComponents.TOOLTIP_IMAGE) && tooltipImage.value().canShow(display)) {
+                TooltipComponent tooltip = tooltipImage.value().getTooltip(itemStack, display);
                 if (tooltip != null) {
                     return original
                             .<TooltipComponent>map(tooltipComponent -> new CompositeTooltip(
@@ -64,9 +65,9 @@ public abstract class ItemMixin implements ZineItem {
     @Expression("? = ?.getItemInHand(?)")
     @Inject(method = "use", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER), cancellable = true)
     private void zine$itemUseAction(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir, @Local(name = "stack") ItemStack stack) {
-        ItemUseAction action = stack.get(ZineDataComponents.USE_ACTION);
+        Holder<ItemUseAction> action = stack.get(ZineDataComponents.USE_ACTION);
         if (action != null) {
-            InteractionResult result = action.use(level, player, hand);
+            InteractionResult result = action.value().use(level, player, hand);
             if (result != InteractionResult.PASS) {
                 cir.setReturnValue(result);
             }
@@ -77,9 +78,9 @@ public abstract class ItemMixin implements ZineItem {
     @Expression("? = ?.getItemInHand()")
     @Inject(method = "useOn", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER), cancellable = true)
     private void zine$itemUseOnAction(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir, @Local(name = "stack") ItemStack stack) {
-        ItemUseOnAction action = stack.get(ZineDataComponents.USE_ON_ACTION);
+        Holder<ItemUseOnAction> action = stack.get(ZineDataComponents.USE_ON_ACTION);
         if (action != null) {
-            InteractionResult result = action.useOn(context);
+            InteractionResult result = action.value().useOn(context);
             if (result != InteractionResult.PASS) {
                 cir.setReturnValue(result);
             }
@@ -88,25 +89,25 @@ public abstract class ItemMixin implements ZineItem {
 
     @Inject(method = "onDestroyed", at = @At("HEAD"))
     private void zine$itemDestroyedAction(ItemEntity itemEntity, CallbackInfo ci) {
-        ItemDestroyedAction action = itemEntity.getItem().get(ZineDataComponents.DESTROYED_ACTION);
+        Holder<ItemDestroyedAction> action = itemEntity.getItem().get(ZineDataComponents.DESTROYED_ACTION);
         if (action != null) {
-            action.onDestroyed(itemEntity);
+            action.value().onDestroyed(itemEntity);
         }
     }
 
     @Inject(method = "onUseTick", at = @At("HEAD"))
     private void zine$itemUseTickAction(Level level, LivingEntity livingEntity, ItemStack itemStack, int ticksRemaining, CallbackInfo ci) {
-        ItemUseTickAction action = itemStack.get(ZineDataComponents.USE_TICK_ACTION);
+        Holder<ItemUseTickAction> action = itemStack.get(ZineDataComponents.USE_TICK_ACTION);
         if (action != null) {
-            action.onUseTick(level, livingEntity, itemStack, ticksRemaining);
+            action.value().onUseTick(level, livingEntity, itemStack, ticksRemaining);
         }
     }
 
     @Inject(method = "getUseDuration", at = @At("HEAD"), cancellable = true)
     private void zine$itemUseDuration(ItemStack itemStack, LivingEntity user, CallbackInfoReturnable<Integer> cir) {
-        ItemUseDuration duration = itemStack.get(ZineDataComponents.USE_DURATION);
+        Holder<ItemUseDuration> duration = itemStack.get(ZineDataComponents.USE_DURATION);
         if (duration != null) {
-            cir.setReturnValue(duration.getUseDuration(itemStack, user));
+            cir.setReturnValue(duration.value().getUseDuration(itemStack, user));
         }
     }
 

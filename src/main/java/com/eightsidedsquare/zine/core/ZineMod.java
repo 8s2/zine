@@ -17,6 +17,7 @@ public class ZineMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ZineRegistries.init();
         ZineBuiltinRegistries.init();
         ZineTooltipImages.init();
         ZineItemUseConditions.init();

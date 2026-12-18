@@ -4,6 +4,7 @@ import com.eightsidedsquare.zine.common.item.usecondition.ItemUseCondition;
 import com.eightsidedsquare.zine.common.util.ClipContextSerialization;
 import com.eightsidedsquare.zine.common.util.codec.SyncedCodec;
 import com.google.common.base.Suppliers;
+import net.minecraft.core.Holder;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -15,21 +16,21 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 public record ConditionUseTick(
-        ItemUseCondition condition,
-        Optional<ItemUseTickAction> onTrue,
-        Optional<ItemUseTickAction> onFalse,
+        Holder<ItemUseCondition> condition,
+        Optional<Holder<ItemUseTickAction>> onTrue,
+        Optional<Holder<ItemUseTickAction>> onFalse,
         ClipContext.Block blockShapeHandling,
         ClipContext.Fluid fluidShapeHandling
 ) implements ItemUseTickAction {
     public static final SyncedCodec<ConditionUseTick> TYPE = SyncedCodec.create(
-            ItemUseCondition.CODEC.fieldOf("condition"),
-            ItemUseCondition.STREAM_CODEC,
+            ItemUseCondition.CODECS.holder().fieldOf("condition"),
+            ItemUseCondition.CODECS.holderStream(),
             ConditionUseTick::condition,
-            ItemUseTickAction.CODEC.optionalFieldOf("on_true"),
-            ItemUseTickAction.STREAM_CODEC.apply(ByteBufCodecs::optional),
+            ItemUseTickAction.CODECS.holder().optionalFieldOf("on_true"),
+            ItemUseTickAction.CODECS.holderStream().apply(ByteBufCodecs::optional),
             ConditionUseTick::onTrue,
-            ItemUseTickAction.CODEC.optionalFieldOf("on_false"),
-            ItemUseTickAction.STREAM_CODEC.apply(ByteBufCodecs::optional),
+            ItemUseTickAction.CODECS.holder().optionalFieldOf("on_false"),
+            ItemUseTickAction.CODECS.holderStream().apply(ByteBufCodecs::optional),
             ConditionUseTick::onFalse,
             ClipContextSerialization.BLOCK_CODEC.optionalFieldOf("block_shape_handling", ClipContext.Block.OUTLINE),
             ClipContextSerialization.BLOCK_STREAM_CODEC,
@@ -43,8 +44,8 @@ public record ConditionUseTick(
     @Override
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int ticksRemaining) {
         Supplier<BlockHitResult> hitResultSupplier = Suppliers.memoize(() -> this.getHitResult(level, livingEntity));
-        (this.condition.test(level, livingEntity, itemStack, hitResultSupplier) ? this.onTrue : this.onFalse)
-                .ifPresent(action -> action.onUseTick(level, livingEntity, itemStack, ticksRemaining));
+        (this.condition.value().test(level, livingEntity, itemStack, hitResultSupplier) ? this.onTrue : this.onFalse)
+                .ifPresent(action -> action.value().onUseTick(level, livingEntity, itemStack, ticksRemaining));
     }
 
     private BlockHitResult getHitResult(Level level, LivingEntity livingEntity) {

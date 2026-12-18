@@ -1,6 +1,7 @@
 package com.eightsidedsquare.zine.common.item.usecondition;
 
 import com.eightsidedsquare.zine.common.util.codec.SyncedCodec;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -9,17 +10,17 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.function.Supplier;
 
-public record InverseUseCondition(ItemUseCondition condition) implements ItemUseCondition {
+public record InverseUseCondition(Holder<ItemUseCondition> condition) implements ItemUseCondition {
     public static final SyncedCodec<InverseUseCondition> TYPE = SyncedCodec.create(
-            ItemUseCondition.CODEC.fieldOf("condition"),
-            ItemUseCondition.STREAM_CODEC,
+            ItemUseCondition.CODECS.holder().fieldOf("condition"),
+            ItemUseCondition.CODECS.holderStream(),
             InverseUseCondition::condition,
             InverseUseCondition::new
     );
 
     @Override
     public boolean test(Level level, @Nullable LivingEntity livingEntity, ItemStack stack, Supplier<BlockHitResult> hitResultSupplier) {
-        return !this.condition.test(level, livingEntity, stack, hitResultSupplier);
+        return !this.condition.value().test(level, livingEntity, stack, hitResultSupplier);
     }
 
     @Override

@@ -72,9 +72,9 @@ public final class CodecUtil {
             .orElse(OptionalLong.empty());
 
     /**
-     * Creates a list codec that can deserialize single elements as a list,
+     * Creates a list holder that can deserialize single elements as a list,
      * and serialize lists of size 1 as a single element.
-     * @param codec the codec of a single element
+     * @param codec the holder of a single element
      * @param <A> the type of the list's element
      */
     public static <A> Codec<List<A>> listCodec(Codec<A> codec) {
@@ -85,8 +85,8 @@ public final class CodecUtil {
     }
 
     /**
-     * Creates a list codec using {@link #listCodec(Codec)} with validation to prevent empty lists.
-     * @param codec the codec of a single element
+     * Creates a list holder using {@link #listCodec(Codec)} with validation to prevent empty lists.
+     * @param codec the holder of a single element
      * @param <A> the type of the list's element
      */
     public static <A> Codec<List<A>> nonEmptyListCodec(Codec<A> codec) {

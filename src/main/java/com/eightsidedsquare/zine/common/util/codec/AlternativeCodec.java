@@ -127,7 +127,7 @@ public class AlternativeCodec<A> implements Codec<A> {
     }
 
     private Supplier<String> error(List<? extends DataResult<?>> dataResults) {
-        StringBuilder stringBuilder = new StringBuilder("Failed to parse alternative codec. ");
+        StringBuilder stringBuilder = new StringBuilder("Failed to parse alternative holder. ");
         for(int i = 0; i < dataResults.size(); i++) {
             stringBuilder.append(i + 1);
             stringBuilder.append(": ");

@@ -585,9 +585,9 @@ public interface RegistryHelper {
 
     /**
      * Registers a registry entry data component type, which is used by items and block entities,
-     * based on the entry codec and packet codec of a {@link RegistryCodecGroup}.
+     * based on the entry holder and packet holder of a {@link RegistryCodecGroup}.
      * @param name the name of the component type
-     * @param registryCodecGroup the registry codec group which provides the codec and packet codec for the component type
+     * @param registryCodecGroup the registry holder group which provides the holder and packet holder for the component type
      * @return the registered and built component type
      * @param <T> the registry entry type of the component type
      */
@@ -713,8 +713,8 @@ public interface RegistryHelper {
      * Registers a complex particle type, which typically has an effect with parameters.
      * @param name the name of the particle type
      * @param alwaysSpawn {@code true} to always spawn the particle regardless of distance.
-     * @param codec the codec for serialization
-     * @param packetCodec the packet codec for network serialization
+     * @param codec the holder for serialization
+     * @param packetCodec the packet holder for network serialization
      * @return the registered particle type
      * @param <T> the type of the particle type's particle effect
      */
@@ -726,8 +726,8 @@ public interface RegistryHelper {
      * Registers a complex particle type, which typically has an effect with parameters.
      * This particle will not spawn depending on distance.
      * @param name the name of the particle type
-     * @param codec the codec for serialization
-     * @param packetCodec the packet codec for network serialization
+     * @param codec the holder for serialization
+     * @param packetCodec the packet holder for network serialization
      * @return the registered particle type
      * @param <T> the type of the particle type's particle effect
      */
@@ -739,8 +739,8 @@ public interface RegistryHelper {
      * Registers a complex particle type, which typically has an effect with parameters.
      * @param name the name of the particle type
      * @param alwaysSpawn {@code true} to always spawn the particle regardless of distance.
-     * @param codecGetter a function which, given the particle type, returns the codec for serialization
-     * @param packetCodecGetter a function which, given the particle type, returns the packet codec for network serialization
+     * @param codecGetter a function which, given the particle type, returns the holder for serialization
+     * @param packetCodecGetter a function which, given the particle type, returns the packet holder for network serialization
      * @return the registered particle type
      * @param <T> the type of the particle type's particle effect
      */
@@ -752,8 +752,8 @@ public interface RegistryHelper {
      * Registers a complex particle type, which typically has an effect with parameters.
      * This particle will not spawn depending on distance.
      * @param name the name of the particle type
-     * @param codecGetter a function which, given the particle type, returns the codec for serialization
-     * @param packetCodecGetter a function which, given the particle type, returns the packet codec for network serialization
+     * @param codecGetter a function which, given the particle type, returns the holder for serialization
+     * @param packetCodecGetter a function which, given the particle type, returns the packet holder for network serialization
      * @return the registered particle type
      * @param <T> the type of the particle type's particle effect
      */
@@ -943,7 +943,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the rule test type
-     * @param codec the codec of the rule test
+     * @param codec the holder of the rule test
      * @return the registered rule test type
      * @param <T> the type of rule test
      */
@@ -963,7 +963,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the rule block entity modifier type
-     * @param codec the codec of the rule block entity modifier
+     * @param codec the holder of the rule block entity modifier
      * @return the registered rule block entity modifier type
      * @param <T> the type of the rule block entity modifier
      */
@@ -983,7 +983,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the pos rule test type
-     * @param codec the codec of the pos rule test
+     * @param codec the holder of the pos rule test
      * @return the registered pos rule test type
      * @param <T> the type of the pos rule test
      */
@@ -1054,8 +1054,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the argument type
-     * @param codec the codec of the argument
-     * @param streamCodec the stream codec of the argument
+     * @param codec the holder of the argument
+     * @param streamCodec the stream holder of the argument
      * @return the registered argument serializer
      * @param <T> the type of argument
      */
@@ -1224,7 +1224,7 @@ public interface RegistryHelper {
     /**
      * Registers a persistent {@link MemoryModuleType}.
      * @param name the name of the memory module type
-     * @param codec the codec of the memory module type's value
+     * @param codec the holder of the memory module type's value
      * @return the registered memory module type
      * @param <T> the type of the memory module type
      */
@@ -1273,8 +1273,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the loot pool entry
-     * @param codec the codec of the loot pool entry
-     * @return the registered loot pool entry codec
+     * @param codec the holder of the loot pool entry
+     * @return the registered loot pool entry holder
      * @param <T> the type of loot pool entry
      */
     default <T extends LootPoolEntryContainer> MapCodec<T> lootPoolEntry(String name, MapCodec<T> codec) {
@@ -1283,8 +1283,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the loot function
-     * @param codec the codec of the loot function
-     * @return the registered loot function codec
+     * @param codec the holder of the loot function
+     * @return the registered loot function holder
      * @param <T> the type of loot function
      */
     default <T extends LootItemFunction> MapCodec<T> lootFunction(String name, MapCodec<T> codec) {
@@ -1293,8 +1293,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the loot condition
-     * @param codec the codec of the loot condition
-     * @return the registered loot condition codec
+     * @param codec the holder of the loot condition
+     * @return the registered loot condition holder
      * @param <T> the type of loot condition
      */
     default <T extends LootItemCondition> MapCodec<T> lootCondition(String name, MapCodec<T> codec) {
@@ -1303,8 +1303,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the context float provider
-     * @param codec the codec of the context float provider
-     * @return the registered context float provider codec
+     * @param codec the holder of the context float provider
+     * @return the registered context float provider holder
      * @param <T> the type of context float provider
      */
     default <T extends ContextFloatProvider> MapCodec<T> contextFloatProvider(String name, MapCodec<T> codec) {
@@ -1313,8 +1313,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the context int provider
-     * @param codec the codec of the context int provider
-     * @return the registered context int provider codec
+     * @param codec the holder of the context int provider
+     * @return the registered context int provider holder
      * @param <T> the type of context int provider
      */
     default <T extends ContextIntProvider> MapCodec<T> contextIntProvider(String name, MapCodec<T> codec) {
@@ -1323,8 +1323,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the loot NBT provider
-     * @param codec the codec of the loot NBT provider
-     * @return the registered loot NBT provider codec
+     * @param codec the holder of the loot NBT provider
+     * @return the registered loot NBT provider holder
      * @param <T> the type of loot NBT provider
      */
     default <T extends NbtProvider> MapCodec<T> lootNbtProvider(String name, MapCodec<T> codec) {
@@ -1333,8 +1333,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the loot score provider
-     * @param codec the codec of the loot score provider
-     * @return the registered loot score provider codec
+     * @param codec the holder of the loot score provider
+     * @return the registered loot score provider holder
      */
     default <T extends ScoreboardNameProvider> MapCodec<T> lootScoreProvider(String name, MapCodec<T> codec) {
         return this.register(BuiltInRegistries.LOOT_SCORE_PROVIDER_TYPE, name, codec);
@@ -1342,8 +1342,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the float provider
-     * @param codec the codec of the float provider
-     * @return the registered float provider codec
+     * @param codec the holder of the float provider
+     * @return the registered float provider holder
      * @param <T> the type of float provider
      */
     default <T extends FloatProvider> MapCodec<T> floatProvider(String name, MapCodec<T> codec) {
@@ -1352,8 +1352,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the int provider
-     * @param codec the codec of the int provider
-     * @return the registered int provider codec
+     * @param codec the holder of the int provider
+     * @return the registered int provider holder
      * @param <T> the type of int provider
      */
     default <T extends IntProvider> MapCodec<T> intProvider(String name, MapCodec<T> codec) {
@@ -1372,7 +1372,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the height provider type
-     * @param codec the codec of the height provider
+     * @param codec the holder of the height provider
      * @return the registered height provider type
      * @param <T> the type of height provider
      */
@@ -1392,7 +1392,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the block predicate type
-     * @param codec the codec of the block predicate
+     * @param codec the holder of the block predicate
      * @return the registered block predicate type
      * @param <T> the type of block predicate
      */
@@ -1402,8 +1402,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the carver type
-     * @param codec the codec of the carver
-     * @return the registered carver type codec
+     * @param codec the holder of the carver
+     * @return the registered carver type holder
      * @param <T> the type of the carver
      */
     default <T extends WorldCarver> MapCodec<T> carver(String name, MapCodec<T> codec) {
@@ -1412,8 +1412,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the feature type
-     * @param codec the codec of the feature
-     * @return the registered feature type codec
+     * @param codec the holder of the feature
+     * @return the registered feature type holder
      * @param <T> the type of feature
      */
     default <T extends Feature> MapCodec<T> feature(String name, MapCodec<T> codec) {
@@ -1422,7 +1422,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the structure placement type
-     * @param codec the codec of the structure placement
+     * @param codec the holder of the structure placement
      * @return the registered structure placement type
      * @param <T> the type of structure placement
      */
@@ -1474,7 +1474,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the structure type
-     * @param codec the codec of the structure
+     * @param codec the holder of the structure
      * @return the registered structure type
      * @param <T> the type of structure
      */
@@ -1484,8 +1484,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the placement modifier type
-     * @param codec the codec of the placement modifier
-     * @return the registered placement modifier type codec
+     * @param codec the holder of the placement modifier
+     * @return the registered placement modifier type holder
      * @param <T> the type of placement modifier
      */
     default <T extends PlacementModifier> MapCodec<T> placementModifier(String name, MapCodec<T> codec) {
@@ -1494,8 +1494,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the block state provider type
-     * @param codec the codec of the block state provider type
-     * @return the registered block state provider type codec
+     * @param codec the holder of the block state provider type
+     * @return the registered block state provider type holder
      * @param <T> the type of block state provider
      */
     default <T extends BlockStateProvider> MapCodec<T> blockStateProvider(String name, MapCodec<T> codec) {
@@ -1514,7 +1514,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the foliage placer type
-     * @param codec the codec of the foliage placer
+     * @param codec the holder of the foliage placer
      * @return the registered foliage placer type
      * @param <T> the type of foliage placer
      */
@@ -1534,7 +1534,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the trunk placer type
-     * @param codec the codec of the trunk placer
+     * @param codec the holder of the trunk placer
      * @return the registered trunk placer type
      * @param <T> the type of trunk placer
      */
@@ -1554,7 +1554,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the root placer type
-     * @param codec the codec of the root placer
+     * @param codec the holder of the root placer
      * @return the registered root placer type
      * @param <T> the type of root placer
      */
@@ -1574,7 +1574,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the tree decorator type
-     * @param codec the codec of the tree decorator
+     * @param codec the holder of the tree decorator
      * @return the registered tree decorator type
      * @param <T> the type of tree decorator
      */
@@ -1594,7 +1594,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the feature size type
-     * @param codec the codec of the feature size
+     * @param codec the holder of the feature size
      * @return the registered feature size type
      * @param <T> the type of feature size
      */
@@ -1604,8 +1604,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the biome source
-     * @param codec the codec of the biome source
-     * @return the registered biome source codec
+     * @param codec the holder of the biome source
+     * @return the registered biome source holder
      * @param <T> the type of biome source
      */
     default <T extends BiomeSource> MapCodec<T> biomeSource(String name, MapCodec<T> codec) {
@@ -1614,8 +1614,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the chunk generator
-     * @param codec the codec of the chunk generator
-     * @return the registered chunk generator codec
+     * @param codec the holder of the chunk generator
+     * @return the registered chunk generator holder
      * @param <T> the type of chunk generator
      */
     default <T extends ChunkGenerator> MapCodec<T> chunkGenerator(String name, MapCodec<T> codec) {
@@ -1624,8 +1624,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the material condition
-     * @param codec the codec of the material condition
-     * @return the registered material condition codec
+     * @param codec the holder of the material condition
+     * @return the registered material condition holder
      * @param <T> the type of material condition
      */
     default <T extends MaterialCondition> MapCodec<T> materialCondition(String name, MapCodec<T> codec) {
@@ -1634,8 +1634,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the material rule
-     * @param codec the codec of the material rule
-     * @return the registered material rule codec
+     * @param codec the holder of the material rule
+     * @return the registered material rule holder
      * @param <T> the type of material rule
      */
     default <T extends MaterialRule> MapCodec<T> materialRule(String name, MapCodec<T> codec) {
@@ -1644,8 +1644,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the density function
-     * @param codec the codec of the density function
-     * @return the registered density function codec
+     * @param codec the holder of the density function
+     * @return the registered density function holder
      * @param <T> the type of density function
      */
     default <T extends DensityFunction> MapCodec<T> densityFunction(String name, MapCodec<T> codec) {
@@ -1654,8 +1654,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the structure processor
-     * @param codec the codec of the structure processor
-     * @return the registered structure processor codec
+     * @param codec the holder of the structure processor
+     * @return the registered structure processor holder
      * @param <T> the type of structure processor
      */
     default <T extends StructureProcessor> MapCodec<T> structureProcessor(String name, MapCodec<T> codec) {
@@ -1674,7 +1674,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the structure pool element type
-     * @param codec the codec of the structure pool element
+     * @param codec the holder of the structure pool element
      * @return the registered structure pool element type
      * @param <T> the type of structure pool element
      */
@@ -1684,8 +1684,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the pool alias binding
-     * @param codec the codec of the pool alias binding
-     * @return the registered pool alias binding codec
+     * @param codec the holder of the pool alias binding
+     * @return the registered pool alias binding holder
      * @param <T> the type of pool alias binding
      */
     default <T extends PoolAliasBinding> MapCodec<T> poolAliasBinding(String name, MapCodec<T> codec) {
@@ -1714,8 +1714,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the entity sub-predicate
-     * @param codec the codec of the entity sub-predicate
-     * @return the registered entity sub-predicate codec
+     * @param codec the holder of the entity sub-predicate
+     * @return the registered entity sub-predicate holder
      * @param <T> the type of entity sub-predicate
      */
     default <T extends EntitySubPredicate> Codec<T> entitySubPredicate(String name, Codec<T> codec) {
@@ -1724,7 +1724,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the data component predicate
-     * @param codec the codec of the data component predicate
+     * @param codec the holder of the data component predicate
      * @return the registered data component predicate type
      * @param <T> the type of data component predicate
      */
@@ -1755,8 +1755,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the enchantment level based value
-     * @param codec the codec of the enchantment level based value
-     * @return the registered enchantment level based value codec
+     * @param codec the holder of the enchantment level based value
+     * @return the registered enchantment level based value holder
      * @param <T> the type of enchantment level based value
      */
     default <T extends LevelBasedValue> MapCodec<T> enchantmentLevelBasedValue(String name, MapCodec<T> codec) {
@@ -1765,8 +1765,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the enchantment entity effect
-     * @param codec the codec of the enchantment entity effect
-     * @return the registered enchantment entity effect codec
+     * @param codec the holder of the enchantment entity effect
+     * @return the registered enchantment entity effect holder
      * @param <T> the type of enchantment entity effect
      */
     default <T extends EnchantmentEntityEffect> MapCodec<T> enchantmentEntityEffect(String name, MapCodec<T> codec) {
@@ -1775,8 +1775,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the enchantment location based effect
-     * @param codec the codec of the enchantment location based effect
-     * @return the registered enchantment location based effect codec
+     * @param codec the holder of the enchantment location based effect
+     * @return the registered enchantment location based effect holder
      * @param <T> the type of enchantment location based effect
      */
     default <T extends EnchantmentLocationBasedEffect> MapCodec<T> enchantmentLocationBasedEffect(String name, MapCodec<T> codec) {
@@ -1785,8 +1785,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the enchantment value effect
-     * @param codec the codec of the enchantment value effect
-     * @return the registered enchantment value effect codec
+     * @param codec the holder of the enchantment value effect
+     * @return the registered enchantment value effect holder
      * @param <T> the type of enchantment value effect
      */
     default <T extends EnchantmentValueEffect> MapCodec<T> enchantmentValueEffect(String name, MapCodec<T> codec) {
@@ -1795,8 +1795,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the enchantment provider
-     * @param codec the codec of the enchantment provider
-     * @return the registered enchantment provider codec
+     * @param codec the holder of the enchantment provider
+     * @return the registered enchantment provider holder
      * @param <T> the type of enchantment provider
      */
     default <T extends EnchantmentProvider> MapCodec<T> enchantmentProvider(String name, MapCodec<T> codec) {
@@ -1805,8 +1805,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the consume effect type
-     * @param codec the codec of the consume effect for serialization
-     * @param packetCodec the packet codec of the consume effect for network serialization
+     * @param codec the holder of the consume effect for serialization
+     * @param packetCodec the packet holder of the consume effect for network serialization
      * @return the registered consume effect type
      * @param <T> the type of consume effect
      */
@@ -1816,8 +1816,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the recipe display serializer
-     * @param codec the codec of the recipe display for serialization
-     * @param packetCodec the packet codec of the recipe display for network serialization
+     * @param codec the holder of the recipe display for serialization
+     * @param packetCodec the packet holder of the recipe display for network serialization
      * @return the registered recipe display serializer
      * @param <T> the type of recipe display
      */
@@ -1827,8 +1827,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the slot display serializer
-     * @param codec the codec of the slot display for serialization
-     * @param packetCodec the packet codec of the slot display for network serialization
+     * @param codec the holder of the slot display for serialization
+     * @param packetCodec the packet holder of the slot display for network serialization
      * @return the registered slot display serializer
      * @param <T> the type of slot display
      */
@@ -1867,8 +1867,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the test environment definition
-     * @param codec the codec of the test environment definition
-     * @return the registered test environment definition codec
+     * @param codec the holder of the test environment definition
+     * @return the registered test environment definition holder
      * @param <T> the type of test environment definition
      */
     default <T extends TestEnvironmentDefinition<?>> MapCodec<T> testEnvironmentDefinition(String name, MapCodec<T> codec) {
@@ -1877,8 +1877,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the test instance
-     * @param codec the codec of the test instance
-     * @return the registered test instance codec
+     * @param codec the holder of the test instance
+     * @return the registered test instance holder
      * @param <T> the type of test instance
      */
     default <T extends GameTestInstance> MapCodec<T> testInstance(String name, MapCodec<T> codec) {
@@ -1896,8 +1896,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the spawn condition
-     * @param codec the codec of the spawn condition
-     * @return the registered spawn condition codec
+     * @param codec the holder of the spawn condition
+     * @return the registered spawn condition holder
      * @param <T> the type of spawn condition
      */
     default <T extends SpawnCondition> MapCodec<T> spawnCondition(String name, MapCodec<T> codec) {
@@ -1906,8 +1906,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the dialog
-     * @param codec the codec of the dialog
-     * @return the registered dialog codec
+     * @param codec the holder of the dialog
+     * @return the registered dialog holder
      * @param <T> the type of dialog
      */
     default <T extends Dialog> MapCodec<T> dialog(String name, MapCodec<T> codec) {
@@ -1916,8 +1916,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the dialog body
-     * @param codec the codec of the dialog body
-     * @return the registered dialog body codec
+     * @param codec the holder of the dialog body
+     * @return the registered dialog body holder
      * @param <T> the type of dialog body
      */
     default <T extends DialogBody> MapCodec<T> dialogBody(String name, MapCodec<T> codec) {
@@ -1926,8 +1926,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the dialog action
-     * @param codec the codec of the dialog action
-     * @return the registered dialog action codec
+     * @param codec the holder of the dialog action
+     * @return the registered dialog action holder
      * @param <T> the type of dialog action
      */
     default <T extends Action> MapCodec<T> dialogAction(String name, MapCodec<T> codec) {
@@ -1936,8 +1936,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the input control
-     * @param codec the codec of the input control
-     * @return the registered input control codec
+     * @param codec the holder of the input control
+     * @return the registered input control holder
      * @param <T> the type of input control
      */
     default <T extends InputControl> MapCodec<T> inputControl(String name, MapCodec<T> codec) {
@@ -1965,7 +1965,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the debug subscription
-     * @param packetCodec the packet codec of the debug subscription
+     * @param packetCodec the packet holder of the debug subscription
      * @return the registered debug subscription
      * @param <T> the type of debug subscription
      */
@@ -1975,7 +1975,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the debug subscription
-     * @param packetCodec the packet codec of the debug subscription
+     * @param packetCodec the packet holder of the debug subscription
      * @param expiry the expiry of the debug subscription
      * @return the registered debug subscription
      * @param <T> the type of debug subscription
@@ -2004,8 +2004,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the permission
-     * @param codec the codec of the permission
-     * @return the registered permission codec
+     * @param codec the holder of the permission
+     * @return the registered permission holder
      * @param <T> the type of permission
      */
     default <T extends Permission> MapCodec<T> permission(String name, MapCodec<T> codec) {
@@ -2014,8 +2014,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the permission check
-     * @param codec the codec of the permission check
-     * @return the registered permission check codec
+     * @param codec the holder of the permission check
+     * @return the registered permission check holder
      * @param <T> the type of permission check
      */
     default <T extends PermissionCheck> MapCodec<T> permissionCheck(String name, MapCodec<T> codec) {
@@ -2044,8 +2044,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the slot source
-     * @param codec the codec of the slot source
-     * @return the registered slot source codec
+     * @param codec the holder of the slot source
+     * @return the registered slot source holder
      * @param <T> the type of slot source
      */
     default <T extends SlotSource> MapCodec<T> slotSource(String name, MapCodec<T> codec) {
@@ -2054,8 +2054,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the dispense behavior
-     * @param codec the codec of the dispense behavior
-     * @return the registered dispense behavior codec
+     * @param codec the holder of the dispense behavior
+     * @return the registered dispense behavior holder
      * @param <T> the type of dispense behavior
      */
     default <T extends DispenseBehavior> MapCodec<T> dispenseBehavior(String name, MapCodec<T> codec) {
@@ -2064,8 +2064,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the tooltip image
-     * @param type the synced codec of the tooltip image
-     * @return the registered tooltip image synced codec
+     * @param type the synced holder of the tooltip image
+     * @return the registered tooltip image synced holder
      * @param <T> the type of tooltip image
      */
     default <T extends TooltipImage> SyncedCodec<T> tooltipImage(String name, SyncedCodec<T> type) {
@@ -2074,8 +2074,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the item use action
-     * @param type the synced codec of the item use action
-     * @return the registered item use action synced codec
+     * @param type the synced holder of the item use action
+     * @return the registered item use action synced holder
      * @param <T> the type of item use action
      */
     default <T extends ItemUseAction> SyncedCodec<T> itemUseAction(String name, SyncedCodec<T> type) {
@@ -2084,8 +2084,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the item use on action
-     * @param type the synced codec of the item use on action
-     * @return the registered item use on action synced codec
+     * @param type the synced holder of the item use on action
+     * @return the registered item use on action synced holder
      * @param <T> the type of item use on action
      */
     default <T extends ItemUseOnAction> SyncedCodec<T> itemUseOnAction(String name, SyncedCodec<T> type) {
@@ -2094,8 +2094,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the item destroyed action
-     * @param type the synced codec of the item destroyed action
-     * @return the registered item destroyed action synced codec
+     * @param type the synced holder of the item destroyed action
+     * @return the registered item destroyed action synced holder
      * @param <T> the type of item destroyed action
      */
     default <T extends ItemDestroyedAction> SyncedCodec<T> itemDestroyedAction(String name, SyncedCodec<T> type) {
@@ -2104,8 +2104,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the item use tick action
-     * @param type the synced codec of the item use tick action
-     * @return the registered item use tick action synced codec
+     * @param type the synced holder of the item use tick action
+     * @return the registered item use tick action synced holder
      * @param <T> the type of item use tick action
      */
     default <T extends ItemUseTickAction> SyncedCodec<T> itemUseTickAction(String name, SyncedCodec<T> type) {
@@ -2114,8 +2114,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the use item use duration
-     * @param type the synced codec of the use item use duration
-     * @return the registered use item use duration synced codec
+     * @param type the synced holder of the use item use duration
+     * @return the registered use item use duration synced holder
      * @param <T> the type of use item use duration
      */
     default <T extends ItemUseDuration> SyncedCodec<T> itemUseDuration(String name, SyncedCodec<T> type) {
@@ -2124,8 +2124,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the item use condition
-     * @param type the synced codec of the item use condition
-     * @return the registered item use condition synced codec
+     * @param type the synced holder of the item use condition
+     * @return the registered item use condition synced holder
      * @param <T> the type of item use condition
      */
     default <T extends ItemUseCondition> SyncedCodec<T> itemUseCondition(String name, SyncedCodec<T> type) {
@@ -2145,7 +2145,7 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the entity data serializer
-     * @param codec the packet codec of the entity data serializer
+     * @param codec the packet holder of the entity data serializer
      * @return the registered entity data serializer
      * @param <T> the type of entity data
      */
@@ -2155,8 +2155,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the text content
-     * @param codec the codec of the text content
-     * @return the registered text content codec
+     * @param codec the holder of the text content
+     * @return the registered text content holder
      * @param <T> the type of text content
      */
     default <T extends ComponentContents> MapCodec<T> textContent(String name, MapCodec<T> codec) {
@@ -2166,8 +2166,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the text object contents
-     * @param codec the codec of the text object contents
-     * @return the registered text object contents codec
+     * @param codec the holder of the text object contents
+     * @return the registered text object contents holder
      * @param <T> the type of text object contents
      */
     default <T extends ObjectInfo> MapCodec<T> textObjectContents(String name, MapCodec<T> codec) {
@@ -2177,8 +2177,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the nbt data source
-     * @param codec the codec of the nbt data source
-     * @return the registered nbt data source codec
+     * @param codec the holder of the nbt data source
+     * @return the registered nbt data source holder
      * @param <T> the type of nbt data source
      */
     default <T extends DataSource> MapCodec<T> nbtDataSource(String name, MapCodec<T> codec) {
@@ -2209,8 +2209,8 @@ public interface RegistryHelper {
 
     /**
      * @param name the name of the custom ingredient serializer
-     * @param codec the codec of the custom ingredient
-     * @param streamCodec the stream codec of the custom ingredient
+     * @param codec the holder of the custom ingredient
+     * @param streamCodec the stream holder of the custom ingredient
      * @return the registered custom ingredient serializer
      * @param <T> the type of custom ingredient
      */

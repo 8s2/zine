@@ -1,24 +1,22 @@
 package com.eightsidedsquare.zine.common.item.destroyedaction;
 
-import com.eightsidedsquare.zine.common.util.codec.CodecUtil;
 import com.eightsidedsquare.zine.common.util.codec.SyncedCodec;
-import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.world.entity.item.ItemEntity;
 
-import java.util.List;
-
-public record SequenceDestroyed(List<ItemDestroyedAction> actions) implements ItemDestroyedAction {
+public record SequenceDestroyed(HolderSet<ItemDestroyedAction> actions) implements ItemDestroyedAction {
     public static final SyncedCodec<SequenceDestroyed> TYPE = SyncedCodec.create(
-            CodecUtil.nonEmptyListCodec(ItemDestroyedAction.CODEC).fieldOf("actions"),
-            ItemDestroyedAction.STREAM_CODEC.apply(ByteBufCodecs.list()),
+            ItemDestroyedAction.CODECS.holderSet().fieldOf("actions"),
+            ItemDestroyedAction.CODECS.holderSetStream(),
             SequenceDestroyed::actions,
             SequenceDestroyed::new
     );
 
     @Override
     public void onDestroyed(ItemEntity itemEntity) {
-        for (ItemDestroyedAction action : this.actions) {
-            action.onDestroyed(itemEntity);
+        for (Holder<ItemDestroyedAction> action : this.actions) {
+            action.value().onDestroyed(itemEntity);
         }
     }
 

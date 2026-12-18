@@ -14,6 +14,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Unit;
@@ -47,6 +48,9 @@ public abstract class ItemPropertiesMixin implements ZineItemProperties {
     @Shadow
     public abstract <T> Item.Properties delayedComponent(DataComponentType<T> type, DataComponentInitializers.SingleComponentInitializer<T> initializer);
 
+    @Shadow
+    public abstract <T> Item.Properties delayedHolderComponent(DataComponentType<Holder<T>> type, ResourceKey<T> valueKey);
+
     @Override
     public Item.Properties zine$nameColor(int color) {
         return this.component(ZineDataComponents.ITEM_NAME_COLOR, color);
@@ -54,52 +58,52 @@ public abstract class ItemPropertiesMixin implements ZineItemProperties {
 
     @Override
     public Item.Properties zine$useAction(ItemUseAction useAction) {
-        return this.component(ZineDataComponents.USE_ACTION, useAction);
+        return this.component(ZineDataComponents.USE_ACTION, Holder.direct(useAction));
     }
 
     @Override
-    public Item.Properties zine$useAction(DataComponentInitializers.SingleComponentInitializer<ItemUseAction> useAction) {
-        return this.delayedComponent(ZineDataComponents.USE_ACTION, useAction);
+    public Item.Properties zine$useAction(ResourceKey<ItemUseAction> useAction) {
+        return this.delayedHolderComponent(ZineDataComponents.USE_ACTION, useAction);
     }
 
     @Override
     public Item.Properties zine$useOnAction(ItemUseOnAction useOnAction) {
-        return this.component(ZineDataComponents.USE_ON_ACTION, useOnAction);
+        return this.component(ZineDataComponents.USE_ON_ACTION, Holder.direct(useOnAction));
     }
 
     @Override
-    public Item.Properties zine$useOnAction(DataComponentInitializers.SingleComponentInitializer<ItemUseOnAction> useOnAction) {
-        return this.delayedComponent(ZineDataComponents.USE_ON_ACTION, useOnAction);
+    public Item.Properties zine$useOnAction(ResourceKey<ItemUseOnAction> useOnAction) {
+        return this.delayedHolderComponent(ZineDataComponents.USE_ON_ACTION, useOnAction);
     }
 
     @Override
     public Item.Properties zine$destroyedAction(ItemDestroyedAction destroyedAction) {
-        return this.component(ZineDataComponents.DESTROYED_ACTION, destroyedAction);
+        return this.component(ZineDataComponents.DESTROYED_ACTION, Holder.direct(destroyedAction));
     }
 
     @Override
-    public Item.Properties zine$destroyedAction(DataComponentInitializers.SingleComponentInitializer<ItemDestroyedAction> destroyedAction) {
-        return this.delayedComponent(ZineDataComponents.DESTROYED_ACTION, destroyedAction);
+    public Item.Properties zine$destroyedAction(ResourceKey<ItemDestroyedAction> destroyedAction) {
+        return this.delayedHolderComponent(ZineDataComponents.DESTROYED_ACTION, destroyedAction);
     }
 
     @Override
     public Item.Properties zine$useTickAction(ItemUseTickAction useTickAction) {
-        return this.component(ZineDataComponents.USE_TICK_ACTION, useTickAction);
+        return this.component(ZineDataComponents.USE_TICK_ACTION, Holder.direct(useTickAction));
     }
 
     @Override
-    public Item.Properties zine$useTickAction(DataComponentInitializers.SingleComponentInitializer<ItemUseTickAction> useTickAction) {
-        return this.delayedComponent(ZineDataComponents.USE_TICK_ACTION, useTickAction);
+    public Item.Properties zine$useTickAction(ResourceKey<ItemUseTickAction> useTickAction) {
+        return this.delayedHolderComponent(ZineDataComponents.USE_TICK_ACTION, useTickAction);
     }
 
     @Override
     public Item.Properties zine$useDuration(ItemUseDuration useDuration) {
-        return this.component(ZineDataComponents.USE_DURATION, useDuration);
+        return this.component(ZineDataComponents.USE_DURATION, Holder.direct(useDuration));
     }
 
     @Override
-    public Item.Properties zine$useDuration(DataComponentInitializers.SingleComponentInitializer<ItemUseDuration> useDuration) {
-        return this.delayedComponent(ZineDataComponents.USE_DURATION, useDuration);
+    public Item.Properties zine$useDuration(ResourceKey<ItemUseDuration> useDuration) {
+        return this.delayedHolderComponent(ZineDataComponents.USE_DURATION, useDuration);
     }
 
     @Override
@@ -187,7 +191,7 @@ public abstract class ItemPropertiesMixin implements ZineItemProperties {
 
     @Override
     public Item.Properties zine$tooltipImage(TooltipImage image) {
-        return this.component(ZineDataComponents.TOOLTIP_IMAGE, image);
+        return this.component(ZineDataComponents.TOOLTIP_IMAGE, Holder.direct(image));
     }
 
     @Override

@@ -7,9 +7,9 @@ import com.eightsidedsquare.zine.common.item.useduration.ItemUseDuration;
 import com.eightsidedsquare.zine.common.item.useonaction.ItemUseOnAction;
 import com.eightsidedsquare.zine.common.item.usetickaction.ItemUseTickAction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponentInitializers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
@@ -34,7 +34,7 @@ public interface ZineItemProperties {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
-    default Item.Properties zine$useAction(DataComponentInitializers.SingleComponentInitializer<ItemUseAction> useAction) {
+    default Item.Properties zine$useAction(ResourceKey<ItemUseAction> useAction) {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
@@ -42,7 +42,7 @@ public interface ZineItemProperties {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
-    default Item.Properties zine$useOnAction(DataComponentInitializers.SingleComponentInitializer<ItemUseOnAction> useOnAction) {
+    default Item.Properties zine$useOnAction(ResourceKey<ItemUseOnAction> useOnAction) {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
@@ -50,7 +50,7 @@ public interface ZineItemProperties {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
-    default Item.Properties zine$destroyedAction(DataComponentInitializers.SingleComponentInitializer<ItemDestroyedAction> destroyedAction) {
+    default Item.Properties zine$destroyedAction(ResourceKey<ItemDestroyedAction> destroyedAction) {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
@@ -58,7 +58,7 @@ public interface ZineItemProperties {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
-    default Item.Properties zine$useTickAction(DataComponentInitializers.SingleComponentInitializer<ItemUseTickAction> useTickAction) {
+    default Item.Properties zine$useTickAction(ResourceKey<ItemUseTickAction> useTickAction) {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
@@ -66,7 +66,7 @@ public interface ZineItemProperties {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
-    default Item.Properties zine$useDuration(DataComponentInitializers.SingleComponentInitializer<ItemUseDuration> useDuration) {
+    default Item.Properties zine$useDuration(ResourceKey<ItemUseDuration> useDuration) {
         throw new UnsupportedOperationException("Implemented via mixin.");
     }
 
